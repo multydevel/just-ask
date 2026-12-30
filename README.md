@@ -4,7 +4,7 @@ An open listings board that you use by talking to your AI assistant: you say wha
 
 > **This is an educational demo.** Listings are not real offers, contacts are not stored, and listings disappear within 24 hours. Do not enter personal information. There is no uptime promise, and the server may be paused at any time.
 
-**Video:** _link coming soon_
+**Video and article:** [Just Ask, on LinkedIn](https://www.linkedin.com/pulse/just-ask-alexander-larionov-vpzpc/)
 
 ## Try it in Claude
 
