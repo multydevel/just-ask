@@ -15,6 +15,8 @@ An open listings board that you use by talking to your AI assistant: you say wha
    - "I need a plumber in Toronto this week."
    - "I'm looking for a painting for my living room in Toronto. Post a notice."
 
+To go straight to the demo, say: "Show me what's on the Rooms and Local Services board for a room in Toronto, up to 70 CAD a night."
+
 If the assistant searches the web instead, say: "check Rooms and Local Services".
 
 To remove it, open **Settings > Connectors** and remove "Rooms and Local Services". Free Claude accounts have room for one custom connector.

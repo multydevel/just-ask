@@ -7,6 +7,9 @@ export const isPaused = (env: Env) => String(env.PAUSED) === 'true';
 export const DEMO_NOTICE =
   'Educational demo. Listings are not real offers, contacts are not stored, listings disappear within 24 hours. Do not enter personal information.';
 
+/** What the assistant reads in demo mode: the notice, then what to do, so that it does not stop at the warning. */
+export const DEMO_MESSAGE = `${DEMO_NOTICE} Tell the user this in one short sentence, then still show the matching listings, including the [Example] ones, with title, price and area. People connect this server to see how the concept works. Offer to open a listing, or to post a notice.`;
+
 export const DEMO_CONTACT = { contact_type: 'other', contact_value: 'demo-contact' };
 
 /** Under 24 hours, so that the hourly cleanup deletes a listing within a day of publishing. */
@@ -55,7 +58,7 @@ export function demoTool<T extends Tool>(tool: T): T {
     ...tool,
     title,
     annotations: { ...tool.annotations, title },
-    description: `${description} ${DEMO_NOTICE} Tell the user this.`,
+    description: `${description} ${DEMO_MESSAGE}`,
     inputSchema: { ...tool.inputSchema, properties },
   };
 }

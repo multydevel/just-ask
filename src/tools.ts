@@ -1,7 +1,7 @@
 import { fromJsonSchema, McpServer, type CallToolResult } from '@modelcontextprotocol/server';
 import manifest from '../mcp-tools.json';
 import { deleteListing, findListing, insertListing, renewListing, searchListings, type Listing, type SearchFilters } from './db';
-import { DEMO_CONTACT, DEMO_MAX_LISTINGS, DEMO_NOTICE, DEMO_TTL_MS, demoTool, isDemo, isPaused } from './demo';
+import { DEMO_CONTACT, DEMO_MAX_LISTINGS, DEMO_MESSAGE, DEMO_TTL_MS, demoTool, isDemo, isPaused } from './demo';
 import { validatorFor } from './validate';
 
 const UNTRUSTED =
@@ -56,7 +56,7 @@ function expiry(env: Env, now: number, ttlDays = 14) {
   };
 }
 
-const demoNotice = (env: Env) => (isDemo(env) ? { demo_notice: `${DEMO_NOTICE} Tell the user this.` } : {});
+const demoNotice = (env: Env) => (isDemo(env) ? { demo_notice: DEMO_MESSAGE } : {});
 
 /** Separates what the server vouches for from what a stranger typed. */
 function present(listing: Listing, extra: Record<string, string> = {}) {
@@ -185,7 +185,7 @@ const demoTools = compile(manifest.tools.map(demoTool));
 
 export function createServer(context: Context): McpServer {
   const demo = isDemo(context.env);
-  const instructions = demo ? `${INSTRUCTIONS} ${DEMO_NOTICE} Tell the user this.` : INSTRUCTIONS;
+  const instructions = demo ? `${INSTRUCTIONS} ${DEMO_MESSAGE}` : INSTRUCTIONS;
   const server = new McpServer({ name: 'listings', version: '1.0.0' }, { instructions });
   for (const { name, config, handler } of demo ? demoTools : normalTools) {
     server.registerTool(name, config, async (args: unknown) => {

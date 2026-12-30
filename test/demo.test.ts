@@ -2,7 +2,7 @@ import { createScheduledController } from 'cloudflare:test';
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import manifest from '../mcp-tools.json';
-import { DEMO_NOTICE, REPLACED } from '../src/demo';
+import { DEMO_MESSAGE, DEMO_NOTICE, REPLACED } from '../src/demo';
 import worker from '../src/index';
 import { connect, email, find, room } from './helpers';
 
@@ -147,15 +147,21 @@ describe('the migration', () => {
 describe('demo notice', () => {
   it('is in the instructions, every tool description and the results', async () => {
     const { client, call } = await demo();
-    expect(client.getInstructions()).toContain(DEMO_NOTICE);
+    expect(client.getInstructions()).toContain(DEMO_MESSAGE);
     const { tools } = await client.listTools();
     expect(tools).toHaveLength(5);
-    for (const tool of tools) expect(tool.description).toContain(DEMO_NOTICE);
+    for (const tool of tools) expect(tool.description).toContain(DEMO_MESSAGE);
 
     const published = await call('publish', room);
     for (const result of [published, await call('search', find), await call('get', { id: published.data.id })]) {
-      expect(result.data.demo_notice).toContain(DEMO_NOTICE);
+      expect(result.data.demo_notice).toBe(DEMO_MESSAGE);
     }
+  });
+
+  it('asks for one short sentence, then the listings', () => {
+    expect(DEMO_MESSAGE.startsWith(`${DEMO_NOTICE} Tell the user this in one short sentence, then still show`)).toBe(true);
+    expect(DEMO_MESSAGE).toContain('including the [Example] ones, with title, price and area.');
+    expect(DEMO_MESSAGE).toMatch(/Offer to open a listing, or to post a notice\.$/);
   });
 
   it('comes with tool text that does not ask for a contact', async () => {
